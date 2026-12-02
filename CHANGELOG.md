@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.10.0](https://github.com/lutyjj/linen/compare/v0.9.0...v0.10.0) (2026-12-02)
+
+
+### Features
+
+* a screen outside the shell stands in Standalone, and a Separator parts a flow ([aeecdb5](https://github.com/lutyjj/linen/commit/aeecdb5182b4cd2c8deb00b5f7edde3caa553054))
+* SignIn and AccessTokens sign a person in and keep their tokens ([9d94205](https://github.com/lutyjj/linen/commit/9d942054c5218bbbe4584779df76830b49989e04))
+
+
+### Bug Fixes
+
+* a move in the specimen starts its page at the top ([7507750](https://github.com/lutyjj/linen/commit/75077507fd2b2d3ffb166aeead6bb05a8e984139))
+
 ## [0.9.0](https://github.com/lutyjj/linen/compare/v0.8.1...v0.9.0) (2026-11-19)
 
 
