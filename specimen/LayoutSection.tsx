@@ -35,6 +35,7 @@ import {
     SearchField,
     SectionNav,
     SegmentedControl,
+    Separator,
     SettingNote,
     SettingRow,
     SettingToggle,
@@ -51,6 +52,7 @@ import {
     ThemeChoice,
     WordmarkChoice,
 } from "./frame";
+import { historyNavigation } from "./navigation";
 import { Specimen, Stack } from "./Specimen";
 
 /** What the nightly export wrote over a month, newest first. */
@@ -716,6 +718,41 @@ export function LayoutSection() {
                 >
                     <Button variant="primary">New project</Button>
                 </EmptyState>
+            </Specimen>
+
+            <Specimen
+                title="Separators"
+                rule="A hairline parts two things in a flow, horizontal or vertical, or centres a short label between two horizontal hairlines."
+            >
+                <div className="flex max-w-sm flex-col gap-4">
+                    <p className="text-sm text-text-secondary">
+                        First group of controls
+                    </p>
+                    <Separator />
+                    <p className="text-sm text-text-secondary">
+                        Second group of controls
+                    </p>
+                    <Separator>or</Separator>
+                    <div className="flex items-center gap-2 text-sm text-text-secondary">
+                        <span>Overview</span>
+                        <Separator orientation="vertical" />
+                        <span>Exports</span>
+                        <Separator orientation="vertical" />
+                        <span>Access</span>
+                    </div>
+                </div>
+            </Specimen>
+
+            <Specimen
+                title="Outside the shell"
+                rule="A standalone screen centres its wordmark and card in a narrow column, clear of the status bar and safe edges, and scrolls from the top when the viewport is shorter."
+            >
+                <historyNavigation.Link
+                    href="/standalone"
+                    className={buttonClass()}
+                >
+                    Open standalone screen
+                </historyNavigation.Link>
             </Specimen>
         </Stack>
     );

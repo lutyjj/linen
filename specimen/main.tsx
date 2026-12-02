@@ -15,12 +15,19 @@ import { createRoot } from "react-dom/client";
 import {
     AccountMenu,
     Button,
+    Card,
+    CardBody,
+    CardHead,
     Content,
     LinenProvider,
+    LINK_CLASS,
     MenuChoice,
     type Place,
     RailChoice,
+    Separator,
     Shell,
+    Standalone,
+    TextField,
     ToastProvider,
     TopBar,
     UnsavedChangesGuard,
@@ -94,12 +101,53 @@ const PLACES: readonly Place[] = SCREENS.map(
 function Specimen() {
     const pathname = historyNavigation.usePathname();
     const { phoneNav, raised, setRaised, wordmark } = useFrame();
+    const standalone = pathname === "/standalone";
     const screen = SCREENS.find((one) => pathname.startsWith(one.to));
     // An address the specimen has no page for opens its first page.
     useLayoutEffect(() => {
-        if (screen === undefined)
+        if (!standalone && screen === undefined)
             navigate(PLACES[0]?.href ?? "/", { replace: true });
-    }, [screen]);
+    }, [standalone, screen]);
+
+    if (standalone) {
+        return (
+            <Standalone
+                wordmark="Scheduled exports"
+                description="Nightly reports for the team."
+                footer={
+                    <historyNavigation.Link
+                        href="/layout"
+                        className={LINK_CLASS}
+                    >
+                        Back to layout
+                    </historyNavigation.Link>
+                }
+            >
+                <Card>
+                    <CardHead title="Sign in" />
+                    <CardBody>
+                        <TextField
+                            label="Username"
+                            placeholder="alex"
+                            autoComplete="username"
+                        />
+                        <TextField
+                            label="Password"
+                            type="password"
+                            autoComplete="current-password"
+                        />
+                        <Button variant="primary" className="w-full">
+                            Sign in
+                        </Button>
+                        <Separator>or</Separator>
+                        <Button className="w-full">
+                            Sign in with single sign-on
+                        </Button>
+                    </CardBody>
+                </Card>
+            </Standalone>
+        );
+    }
 
     return (
         <Shell
