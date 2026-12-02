@@ -30,11 +30,11 @@ it("explains a state it offers no action for to the pointer, a press and the key
     const state = screen.getByRole("button", { name: "Read only" });
 
     await userEvent.hover(state);
-    expect(
-        await screen.findByRole("dialog", { name: "Read only" }),
-    ).toHaveAccessibleDescription(why);
+    const hovered = await screen.findByRole("dialog", { name: "Read only" });
+    expect(hovered).toHaveAccessibleDescription(why);
     await userEvent.unhover(state);
-    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    // The popup leaves the accessibility tree before its exit finishes.
+    await waitFor(() => expect(hovered).not.toBeInTheDocument());
 
     await userEvent.tab();
     expect(state).toHaveFocus();
