@@ -40,8 +40,16 @@ export function navigate(href: string, { replace = false } = {}): void {
 
 function move(href: string, replace: boolean): void {
     held = undefined;
-    if (replace) window.history.replaceState(null, "", href);
-    else window.history.pushState(null, "", href);
+    if (replace) {
+        window.history.replaceState(null, "", href);
+    } else {
+        // A followed link to another screen starts it at its top; a move
+        // between one screen's sections keeps the place.
+        const screen = (path: string) => path.split("/")[1];
+        const from = screen(window.location.pathname);
+        window.history.pushState(null, "", href);
+        if (screen(window.location.pathname) !== from) window.scrollTo(0, 0);
+    }
     notify();
 }
 
