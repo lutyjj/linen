@@ -20,6 +20,7 @@ import {
     TextField,
     useUnsavedChanges,
 } from "../src";
+import { SignInStates, TokensSample, TokensStates } from "./access";
 import { Sample, Samples, Specimen, Stack } from "./Specimen";
 
 const SETUP = [
@@ -248,6 +249,23 @@ export function TasksSection() {
                 framed={false}
             >
                 <Draft />
+            </Specimen>
+
+            <Specimen
+                title="Signing in"
+                rule="The sign-in card offers what the server offers: a password, a provider, or both, the provider's button primary when it stands alone. While the server is read it says so, and a failure it learns first stands above the forms. Layout's “Outside the shell” opens it on its screen."
+                framed={false}
+            >
+                <SignInStates />
+            </Specimen>
+
+            <Specimen
+                title="Access tokens"
+                rule="Scripts and agents act with a token instead of signing in. Making one asks its name and reach, then shows its secret once in the same dialog; revoking one confirms first and says how it went in a toast. A token named “Taken” is refused."
+                framed={false}
+            >
+                <TokensSample />
+                <TokensStates />
             </Specimen>
 
             <Specimen

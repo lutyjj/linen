@@ -10,6 +10,7 @@ import tseslint from "typescript-eslint";
  * The files at the root of src/ compose them, and `still` stands alone.
  */
 const MODULES = [
+    "access",
     "layout",
     "navigation",
     "overlays",

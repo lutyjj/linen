@@ -72,10 +72,17 @@ export function DialogRoot({
 export function DialogShell({
     open,
     width = "28rem",
+    finalFocus,
     children,
 }: {
     open: boolean;
     width?: string;
+    /**
+     * What takes the focus as the dialog leaves, where what held it before
+     * may be gone, such as a row the dialog's act removed. Without it, or
+     * where it returns null, the focus goes back to what held it before.
+     */
+    finalFocus?: () => HTMLElement | null;
     children: ReactNode;
 }) {
     // The words it last showed open, kept once they reach the page; they
@@ -97,6 +104,7 @@ export function DialogShell({
                 className="@container-size fixed inset-x-0 top-(--visible-top,0px) z-50 flex h-(--visible-height,100dvh) items-center justify-center px-4 pt-[calc(var(--inset-top)+--spacing(4))] pb-[calc(env(safe-area-inset-bottom)+--spacing(4))]"
             >
                 <Dialog.Popup
+                    finalFocus={finalFocus}
                     render={renderLeaving}
                     style={{ width: `min(${width}, 100%)` }}
                     className="dialog rounded-dialog border border-border bg-surface p-5 shadow-overlay outline-none [--dialog-room:calc(100cqh-2*(--spacing(5)+1px))]"

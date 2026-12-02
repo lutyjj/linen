@@ -15,23 +15,19 @@ import { createRoot } from "react-dom/client";
 import {
     AccountMenu,
     Button,
-    Card,
-    CardBody,
-    CardHead,
     Content,
     LinenProvider,
     LINK_CLASS,
     MenuChoice,
     type Place,
     RailChoice,
-    Separator,
     Shell,
     Standalone,
-    TextField,
     ToastProvider,
     TopBar,
     UnsavedChangesGuard,
 } from "../src";
+import { SignInSample } from "./access";
 import { ControlsSection } from "./ControlsSection";
 import { FeedbackSection } from "./FeedbackSection";
 import { FoundationsSection } from "./FoundationsSection";
@@ -101,7 +97,7 @@ const PLACES: readonly Place[] = SCREENS.map(
 function Specimen() {
     const pathname = historyNavigation.usePathname();
     const { phoneNav, raised, setRaised, wordmark } = useFrame();
-    const standalone = pathname === "/standalone";
+    const standalone = pathname.startsWith("/standalone");
     const screen = SCREENS.find((one) => pathname.startsWith(one.to));
     // An address the specimen has no page for opens its first page.
     useLayoutEffect(() => {
@@ -123,28 +119,7 @@ function Specimen() {
                     </historyNavigation.Link>
                 }
             >
-                <Card>
-                    <CardHead title="Sign in" />
-                    <CardBody>
-                        <TextField
-                            label="Username"
-                            placeholder="alex"
-                            autoComplete="username"
-                        />
-                        <TextField
-                            label="Password"
-                            type="password"
-                            autoComplete="current-password"
-                        />
-                        <Button variant="primary" className="w-full">
-                            Sign in
-                        </Button>
-                        <Separator>or</Separator>
-                        <Button className="w-full">
-                            Sign in with single sign-on
-                        </Button>
-                    </CardBody>
-                </Card>
+                <SignInSample first={pathname === "/standalone/first"} />
             </Standalone>
         );
     }

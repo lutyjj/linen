@@ -53,7 +53,7 @@ import {
     WordmarkChoice,
 } from "./frame";
 import { historyNavigation } from "./navigation";
-import { Specimen, Stack } from "./Specimen";
+import { Samples, Specimen, Stack } from "./Specimen";
 
 /** What the nightly export wrote over a month, newest first. */
 const WRITTEN = Array.from({ length: 30 }, (_, day) => {
@@ -745,14 +745,22 @@ export function LayoutSection() {
 
             <Specimen
                 title="Outside the shell"
-                rule="A standalone screen centres its wordmark and card in a narrow column, clear of the status bar and safe edges, and scrolls from the top when the viewport is shorter."
+                rule="A standalone screen centres its wordmark and card in a narrow column, clear of the status bar and safe edges, and scrolls from the top when the viewport is shorter. Signing in stands there: a password and a provider parted by a hairline, or the first account. Any password but “a long secret” is refused."
             >
-                <historyNavigation.Link
-                    href="/standalone"
-                    className={buttonClass()}
-                >
-                    Open standalone screen
-                </historyNavigation.Link>
+                <Samples>
+                    <historyNavigation.Link
+                        href="/standalone"
+                        className={buttonClass()}
+                    >
+                        Open sign-in
+                    </historyNavigation.Link>
+                    <historyNavigation.Link
+                        href="/standalone/first"
+                        className={buttonClass()}
+                    >
+                        Open first account
+                    </historyNavigation.Link>
+                </Samples>
             </Specimen>
         </Stack>
     );

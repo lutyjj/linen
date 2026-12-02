@@ -54,6 +54,28 @@ import { reactRouter } from "linen/react-router";
 
 Another router takes a `Navigation` of its own: a `Link` that renders an anchor and moves the way the router does, a `usePathname` hook that follows the address, and, to hold moves for unsaved work, a `useBlocker` hook.
 
+### Signing in and access tokens
+
+`SignIn` and `AccessTokens` hold no client of any server. The app reads what its server offers and hands it over, and each act is a function of the app's that returns a promise: the component waits on it and says when it failed, and why in the app's words where it gives `failureOf`.
+
+```tsx
+import { SignIn, Standalone } from "linen";
+
+<Standalone wordmark="Example" description="Scheduled exports.">
+    <SignIn
+        ways={{
+            password: true,
+            firstAccount: false,
+            provider: { name: "Example ID", href: "/sign-in/provider" },
+        }}
+        onSignIn={(credentials) => client.signIn(credentials)}
+        onCreateAccount={(account) => client.createFirstAccount(account)}
+    />
+</Standalone>;
+```
+
+Their words are `access` in the app's `Words`. `ENGLISH` leaves them out, so an app that shows neither ships none of them, and an app that translates linen gives them there.
+
 ### Theme
 
 The page follows the system's colour scheme. `createThemeStore({ key })` lets a person pin light or dark instead: it keeps the choice in this browser under `key` and sets it as `data-theme` on the root when the store is made. An app's `index.html` sets the same attribute from the same key before the stylesheet paints, so a reload does not draw the other scheme first:

@@ -23,6 +23,7 @@ export function ConfirmDialog({
     destructive = false,
     disabled = false,
     width,
+    finalFocus,
     onConfirm,
 }: {
     open: boolean;
@@ -37,6 +38,8 @@ export function ConfirmDialog({
     disabled?: boolean;
     /** Wider than the default, for a question with long answers. */
     width?: string;
+    /** What takes the focus as it leaves (`DialogShell`). */
+    finalFocus?: () => HTMLElement | null;
     /**
      * The act is confirmed. An act that takes a moment is the promise
      * returned: until it settles the confirm waits and the dialog cannot be
@@ -47,7 +50,7 @@ export function ConfirmDialog({
     const [busy, wait] = useWaiting();
     return (
         <DialogRoot alert open={open} onOpenChange={onOpenChange} busy={busy}>
-            <DialogShell open={open} width={width}>
+            <DialogShell open={open} width={width} finalFocus={finalFocus}>
                 <DialogLayout
                     title={title}
                     description={description}

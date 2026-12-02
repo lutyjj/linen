@@ -49,6 +49,73 @@ export interface Words {
     /** What leaving loses, given what each unsaved draft calls itself, such as
      * "the profile"; none when no draft named itself. */
     unsavedLost: (names: readonly string[]) => string;
+    /**
+     * What signing in and access tokens say. An app that shows neither ships
+     * none of it, so `ENGLISH` leaves it out and those components say their
+     * own English (`ACCESS_ENGLISH`) unless the app gives its words here.
+     */
+    access?: AccessWords;
+}
+
+/** The words of `SignIn` and `AccessTokens`. */
+export interface AccessWords {
+    signIn: string;
+    username: string;
+    password: string;
+    /** Parts signing in with a password from signing in with a provider. */
+    or: string;
+    signInWith: (provider: string) => string;
+    /** While the server has not yet said how it is signed in to. */
+    reading: string;
+    firstAccount: string;
+    /** What making the first account does, under its title. */
+    firstAccountAbout: string;
+    /** Under the provider's button while the server has no account yet. */
+    firstByProvider: string;
+    /** A server that offers neither a password nor a provider. */
+    noWay: string;
+    yourName: string;
+    createAccount: string;
+    /** The hint under a new password that must be this long. */
+    atLeast: (characters: number) => string;
+    /** A failed act, where the app gives no `failureOf` to say why. */
+    failed: string;
+    tokens: string;
+    tokensAbout: string;
+    newToken: string;
+    readingTokens: string;
+    noTokens: string;
+    readOnly: string;
+    fullAccess: string;
+    /** What a read-only token may do, said beside its status and its checkbox. */
+    readOnlyMeans: string;
+    /** What a full-access token may do. */
+    fullAccessMeans: string;
+    /** A time a token was made or last used, as a person reads it. */
+    ago: (time: Date) => string;
+    /** When a token was made and last used, each already in words. */
+    tokenUse: (created: string, lastUsed: string | undefined) => string;
+    revoke: string;
+    /** The name of the button that revokes one token, among its rows. */
+    revokeToken: (name: string) => string;
+    revokeTitle: (name: string) => string;
+    revokeMeans: string;
+    revoked: (name: string) => string;
+    notRevoked: (name: string, failure: string) => string;
+    newTokenTitle: string;
+    newTokenAbout: string;
+    tokenName: string;
+    tokenNameHint: string;
+    tokenNamePlaceholder: string;
+    createToken: string;
+    tokenReady: (name: string) => string;
+    /** Closes the dialog once the token is shown. */
+    finish: string;
+    token: string;
+    giveToken: string;
+    /** The secret's own name, for reading it back. */
+    tokenSecret: string;
+    copyToken: string;
 }
 
 export const ENGLISH: Words = {
