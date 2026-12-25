@@ -586,7 +586,7 @@ export function ControlsSection() {
                         />
                     </Sample>
                     <Sample name="A suggestion, opened to change">
-                        <span className="flex items-center gap-2">
+                        <span className="flex flex-wrap items-center gap-2">
                             <CellText
                                 label="Project name"
                                 value={title}

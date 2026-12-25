@@ -10,14 +10,14 @@ import { extendTailwindMerge } from "tailwind-merge";
  * the caller can see. This resolves the conflict where it is written.
  *
  * tailwind-merge knows every class group; it is taught the steps linen.css
- * adds to the scales: `text-hero` is a size and not a colour, the radii are
- * named after what they wrap, `shadow-overlay` is a shadow, and `gutter` is a
+ * adds to the scales: `text-hero` and `text-field` are sizes and not
+ * colours, the radii are named after what they wrap, `shadow-overlay` is a shadow, and `gutter` is a
  * step of the spacing scale, so `pl-0` given later replaces `pl-gutter`.
  */
 export const classes = /* @__PURE__ */ extendTailwindMerge({
     extend: {
         theme: {
-            text: ["hero"],
+            text: ["hero", "field"],
             radius: ["check", "input", "button", "card", "dialog"],
             shadow: ["overlay"],
             spacing: ["gutter"],

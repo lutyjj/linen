@@ -23,9 +23,10 @@ const DISABLED_CLASS = "inactive:dimmed";
  * the floor lays its line where every field's words stand. A caller sets
  * another floor with `min-h-*`, as a filter beside bar chips takes
  * `min-h-(--height-control-compact)`; an `h-*` stands beside the floor, which
- * outvotes any height below it.
+ * outvotes any height below it. An input has a width of its own, and gives
+ * way to a row that is narrower.
  */
-export const CONTROL_CLASS = `min-h-(--height-control) rounded-button border border-border-strong bg-surface px-2.5 text-sm text-text placeholder:text-text-muted pressable:hover:border-text-muted data-[popup-open]:border-text-muted aria-[invalid=true]:border-danger ${DISABLED_CLASS}`;
+export const CONTROL_CLASS = `min-h-(--height-control) min-w-0 rounded-button border border-border-strong bg-surface px-2.5 text-field text-text placeholder:text-text-muted pressable:hover:border-text-muted data-[popup-open]:border-text-muted aria-[invalid=true]:border-danger ${DISABLED_CLASS}`;
 
 /**
  * The same frame around an input and what stands beside it inside, such as

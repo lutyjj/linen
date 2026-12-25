@@ -18,6 +18,11 @@ describe("class names", () => {
         expect(classes("text-hero", "text-lg")).toBe("text-lg");
     });
 
+    it("reads text-field as the size it is, not as a colour", () => {
+        expect(classes("text-field text-text")).toBe("text-field text-text");
+        expect(classes("text-field", "text-xs")).toBe("text-xs");
+    });
+
     it("keeps one radius, whichever was said last", () => {
         expect(classes("rounded-card", "rounded-input")).toBe("rounded-input");
     });
