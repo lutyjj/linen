@@ -294,7 +294,7 @@ export function FeedbackSection() {
                                 key={name}
                                 className="flex items-center gap-4 p-gutter text-sm"
                             >
-                                <span className="flex-1">{name}</span>
+                                <span className="min-w-0 flex-1">{name}</span>
                                 <Gauges
                                     label={`${name}'s disk activity`}
                                     compact
@@ -674,6 +674,18 @@ export function FeedbackSection() {
                             }
                         >
                             Archive tasks
+                        </Button>
+                    </Sample>
+                    <Sample name="A long name, with undo">
+                        <Button
+                            onClick={() =>
+                                toast.show({
+                                    text: "Removed quarterly_report_region_north_final_reviewed.csv",
+                                    onUndo: () => undefined,
+                                })
+                            }
+                        >
+                            Remove a file
                         </Button>
                     </Sample>
                     <Sample name="Sticky failure">

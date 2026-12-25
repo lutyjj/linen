@@ -48,9 +48,14 @@ export function Steps({
                         <li
                             key={step.id}
                             aria-current={now ? "step" : undefined}
+                            // The one under way gives up its name last, after
+                            // the others' names and then the lines; none
+                            // gives up its mark.
                             className={classes(
-                                "flex min-w-0 items-center gap-2",
-                                now && "shrink-0",
+                                "flex items-center gap-2",
+                                now
+                                    ? "min-w-0"
+                                    : "min-w-7 shrink-9999 last:min-w-5",
                             )}
                         >
                             <span
@@ -76,7 +81,7 @@ export function Steps({
                                     "truncate",
                                     now
                                         ? "font-medium text-text"
-                                        : "text-text-secondary @max-sm:sr-only",
+                                        : "shrink-9999 text-text-secondary @max-sm:sr-only",
                                 )}
                             >
                                 {step.label}
@@ -89,7 +94,10 @@ export function Steps({
                             {index < steps.length - 1 && (
                                 <span
                                     aria-hidden="true"
-                                    className="w-4 shrink-0 border-t border-border-strong @sm:w-6"
+                                    className={classes(
+                                        "w-4 border-t border-border-strong @sm:w-6",
+                                        now && "shrink-9999",
+                                    )}
                                 />
                             )}
                         </li>

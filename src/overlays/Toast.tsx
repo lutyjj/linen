@@ -233,7 +233,10 @@ function ToastSurface({
             {isContent(message.lead) && (
                 <span className="flex h-5 items-center">{message.lead}</span>
             )}
-            <BaseToast.Title key={toast.updateKey} render={<span />}>
+            <BaseToast.Title
+                key={toast.updateKey}
+                render={<span className="min-w-0" />}
+            >
                 {message.text}
             </BaseToast.Title>
             {(toast.actionProps !== undefined || message.sticky) && (

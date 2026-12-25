@@ -19,8 +19,10 @@ import {
     CellInput,
     CellNumber,
     CellSelect,
+    Checkbox,
     Chip,
     classes,
+    Conditions,
     Content,
     CopyValue,
     Count,
@@ -29,8 +31,10 @@ import {
     Fact,
     Facts,
     FormBand,
+    Gauge,
     IconButton,
     Nothing,
+    Notice,
     PickerMark,
     SearchField,
     SectionNav,
@@ -39,6 +43,7 @@ import {
     SettingNote,
     SettingRow,
     SettingToggle,
+    Steps,
     Swap,
     TextField,
     TitleField,
@@ -54,6 +59,10 @@ import {
 } from "./frame";
 import { historyNavigation } from "./navigation";
 import { Samples, Specimen, Stack } from "./Specimen";
+
+/** One word, wider than a narrow card. */
+const LONG_ADDRESS =
+    "exports.quarterly-reports.region-north.archive.example.com";
 
 /** What the nightly export wrote over a month, newest first. */
 const WRITTEN = Array.from({ length: 30 }, (_, day) => {
@@ -510,6 +519,13 @@ export function LayoutSection() {
                             label="Export command"
                         />
                     </SettingRow>
+                    <SettingRow title="Space">
+                        <Gauge
+                            label="Reports kept"
+                            value={0.4}
+                            format={(value) => `${Math.round(value * 100)}%`}
+                        />
+                    </SettingRow>
                     <SettingRow title="Role">
                         <Chip size="row">Administrator</Chip>
                     </SettingRow>
@@ -740,6 +756,57 @@ export function LayoutSection() {
                         <Separator orientation="vertical" />
                         <span>Access</span>
                     </div>
+                </div>
+            </Specimen>
+
+            <Specimen
+                title="A word wider than its line"
+                rule="An address or a long name breaks where its line ends and widens nothing. A bar and the steps of a task keep their room; a name beside them gives way."
+            >
+                <div className="flex max-w-xs flex-col gap-4">
+                    <Conditions
+                        className="static"
+                        conditions={[
+                            { id: "host", tone: "warn", title: LONG_ADDRESS },
+                        ]}
+                    />
+                    <Notice
+                        tone="danger"
+                        title={LONG_ADDRESS}
+                        description="It does not answer."
+                    />
+                    <Facts>
+                        <Fact name="Sent to">{LONG_ADDRESS}</Fact>
+                    </Facts>
+                    <Gauge
+                        label={LONG_ADDRESS}
+                        value={0.4}
+                        format={(value) => `${Math.round(value * 100)}%`}
+                    />
+                    <Steps
+                        label="Addresses"
+                        current="mirror"
+                        steps={[
+                            { id: "main", label: "Main" },
+                            { id: "mirror", label: LONG_ADDRESS },
+                            { id: "test", label: "Test" },
+                        ]}
+                    />
+                    <Steps
+                        label="Order"
+                        current="payment"
+                        steps={[
+                            { id: "basket", label: "Basket" },
+                            { id: "address", label: "Address" },
+                            { id: "delivery", label: "Delivery" },
+                            { id: "payment", label: "Payment details" },
+                            { id: "review", label: "Review" },
+                        ]}
+                    />
+                    <Separator>{LONG_ADDRESS}</Separator>
+                    <Checkbox checked onCheckedChange={() => {}}>
+                        {LONG_ADDRESS}
+                    </Checkbox>
                 </div>
             </Specimen>
 

@@ -106,7 +106,9 @@ export function SignIn({
                                 buttonClass(
                                     ways?.password ? "default" : "primary",
                                 ),
-                                "w-full",
+                                // A provider's name is the server's to
+                                // choose, so a long one wraps.
+                                "h-auto min-h-(--height-control) w-full py-1 text-center wrap-anywhere whitespace-normal",
                             )}
                             href={provider.href}
                         >

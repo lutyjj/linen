@@ -235,7 +235,9 @@ export function Gauge({
         >
             <span
                 id={name}
-                className={small ? "sr-only" : "text-text-secondary"}
+                className={
+                    small ? "sr-only" : "wrap-anywhere text-text-secondary"
+                }
             >
                 {label}
             </span>
@@ -252,7 +254,9 @@ export function Gauge({
                     "forced-color-adjust-none relative block",
                     small
                         ? "h-1 overflow-hidden rounded-full"
-                        : "h-3 overflow-x-clip",
+                        : // Where the gauge is as wide as what it holds, the
+                          // bar is 64px; in a narrow place it gives way.
+                          "h-3 overflow-x-clip after:block after:w-16",
                 )}
             >
                 <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-full bg-border">
@@ -349,7 +353,7 @@ function GaugeRows({
                 className={
                     compact
                         ? "flex flex-col gap-2"
-                        : "grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2"
+                        : "grid grid-cols-[fit-content(50%)_minmax(0,1fr)_auto] items-center gap-2"
                 }
             >
                 {children}

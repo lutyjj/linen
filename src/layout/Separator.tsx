@@ -34,12 +34,12 @@ export function Separator({
             >
                 <BaseSeparator
                     aria-hidden="true"
-                    className="flex-1 border-t border-border"
+                    className="min-w-4 flex-1 border-t border-border"
                 />
-                <span>{children}</span>
+                <span className="min-w-0">{children}</span>
                 <BaseSeparator
                     aria-hidden="true"
-                    className="flex-1 border-t border-border"
+                    className="min-w-4 flex-1 border-t border-border"
                 />
             </div>
         );
