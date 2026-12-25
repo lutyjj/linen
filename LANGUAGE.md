@@ -31,7 +31,7 @@ Depth is tone. Nothing at rest casts a shadow; `shadow-overlay` belongs to what 
 | Working | `--font-sans`    | Everything else                                            |
 | Mono    | `--font-mono`    | What is typed or copied exactly: addresses, commands, keys |
 
-Hierarchy comes from weight and colour before size: a step down in importance moves from `text` to `text-secondary` to `text-muted` first. Everything is in sentence case. Figures read in columns are tabular.
+Hierarchy comes from weight and colour before size: a step down in importance moves from `text` to `text-secondary` to `text-muted` first. Each step above the body sets its own letter spacing, tighter as it grows, so no component states one. A title that wraps parts into even lines (`h1` to `h3`), and a paragraph (`p`) leaves no word alone on its last. Everything is in sentence case. Figures read in columns are tabular.
 
 ## Layout
 

@@ -93,7 +93,7 @@ The page follows the system's colour scheme. `createThemeStore({ key })` lets a 
 
 ### Browsers
 
-linen targets [Baseline Widely Available](https://web.dev/baseline): what every major browser has shipped for at least 30 months. A newer feature serves only as progressive enhancement, so a browser without it keeps every state and loses only polish: `@starting-style` (the entrance of a popup or dialog that opens as it mounts), `@property` (the fade of a new row's mark, which otherwise holds and then ends), scroll-driven animations (the hairlines at a dialog's scrolling edges), view transitions (the theme's cross-fade), and `scrollbar-width` and `scrollbar-color`.
+linen targets [Baseline Widely Available](https://web.dev/baseline): what every major browser has shipped for at least 30 months. A newer feature serves only as progressive enhancement, so a browser without it keeps every state and loses only polish: `@starting-style` (the entrance of a popup or dialog that opens as it mounts), `@property` (the fade of a new row's mark, which otherwise holds and then ends), scroll-driven animations (the hairlines at a dialog's scrolling edges), `text-wrap: pretty` (a paragraph's last line, which may hold one word without it), view transitions (the theme's cross-fade), and `scrollbar-width` and `scrollbar-color`.
 
 ### Without Motion
 

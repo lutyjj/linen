@@ -76,7 +76,7 @@ function Swatches({ swatches }: { swatches: readonly Swatch[] }) {
 const TYPE_STEPS: readonly { name: string; className: string }[] = [
     {
         name: "Hero · 40",
-        className: "text-hero font-semibold tracking-[-0.02em] tabular-nums",
+        className: "text-hero font-semibold tabular-nums",
     },
     { name: "XL · 28", className: "text-xl font-semibold" },
     { name: "LG · 20", className: "text-lg font-semibold tabular-nums" },
