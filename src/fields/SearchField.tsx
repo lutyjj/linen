@@ -45,21 +45,25 @@ export function SearchField({
     // render later, and taking that echo as news would put it back in the box
     // over whatever has been typed since.
     const handedOn = useRef(value);
+    // What was typed last waits here to be handed on. More typing, Enter and a
+    // value from elsewhere each end the wait, so nothing is handed on twice.
+    const waiting = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+    const handOn = (text: string) => {
+        clearTimeout(waiting.current);
+        if (text === handedOn.current) return;
+        handedOn.current = text;
+        settle.current(text);
+    };
 
     useEffect(() => {
         if (value === handedOn.current) return;
+        clearTimeout(waiting.current);
         handedOn.current = value;
         setTyped(value);
     }, [value]);
 
-    useEffect(() => {
-        if (typed === handedOn.current) return;
-        const timer = setTimeout(() => {
-            handedOn.current = typed;
-            settle.current(typed);
-        }, SETTLE_MS);
-        return () => clearTimeout(timer);
-    }, [typed]);
+    useEffect(() => () => clearTimeout(waiting.current), []);
 
     return (
         <input
@@ -72,14 +76,16 @@ export function SearchField({
             )}
             placeholder={placeholder}
             value={typed}
-            onChange={(event) => setTyped(event.target.value)}
+            onChange={(event) => {
+                const text = event.target.value;
+                setTyped(text);
+                clearTimeout(waiting.current);
+                waiting.current = setTimeout(() => handOn(text), SETTLE_MS);
+            }}
             onKeyDown={(event) => {
-                if (event.key !== "Enter" || onSubmit === undefined) return;
-                if (typed !== handedOn.current) {
-                    handedOn.current = typed;
-                    settle.current(typed);
-                }
-                onSubmit(typed);
+                if (event.key !== "Enter") return;
+                handOn(typed);
+                onSubmit?.(typed);
             }}
         />
     );

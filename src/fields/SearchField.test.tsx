@@ -84,10 +84,40 @@ describe("a search box", () => {
         expect(box).toHaveValue("");
     });
 
-    it("hands on at once when Enter is pressed", async () => {
+    it("drops what is typed for a value from elsewhere", async () => {
+        const { user, onChange, box, view } = setup();
+        await user.type(box, "atl");
+        view.rerender(
+            <SearchField
+                label="Search"
+                value="oslo"
+                onValueChange={onChange}
+            />,
+        );
+        act(() => {
+            vi.advanceTimersByTime(250);
+        });
+        expect(box).toHaveValue("oslo");
+        expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it("hands on at once when Enter is pressed, and not again", async () => {
         const { user, onChange, onSubmit, box } = setup();
         await user.type(box, "atl{Enter}");
         expect(onChange).toHaveBeenCalledWith("atl");
         expect(onSubmit).toHaveBeenCalledWith("atl");
+        act(() => {
+            vi.advanceTimersByTime(250);
+        });
+        expect(onChange).toHaveBeenCalledOnce();
+    });
+
+    it("hands on at once when nothing else waits for Enter", async () => {
+        const { user, onChange, box, view } = setup();
+        view.rerender(
+            <SearchField label="Search" value="" onValueChange={onChange} />,
+        );
+        await user.type(box, "atl{Enter}");
+        expect(onChange).toHaveBeenCalledWith("atl");
     });
 });
