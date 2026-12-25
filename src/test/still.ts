@@ -21,6 +21,7 @@ const MOTION_ATTRIBUTES = new Set(
         "layoutScroll",
         "layoutRoot",
         "layoutDependency",
+        "transformTemplate",
         "whileHover",
         "whileTap",
         "whileFocus",

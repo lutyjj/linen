@@ -78,7 +78,7 @@ export default defineConfig(({ mode }) => ({
                     // Motion's own springs and layout are what these tests read.
                     exclude: [
                         "src/motion/springs.test.ts",
-                        "src/motion/SettlingRows.layout.test.tsx",
+                        "src/**/*.layout.test.tsx",
                     ],
                 },
             },
@@ -96,7 +96,7 @@ export default defineConfig(({ mode }) => ({
                     setupFiles: ["src/test/still.ts", "src/test/preact.ts"],
                     exclude: [
                         "src/motion/springs.test.ts",
-                        "src/motion/SettlingRows.layout.test.tsx",
+                        "src/**/*.layout.test.tsx",
                         // React Router needs hooks Preact does not have.
                         "src/navigation/react-router.test.tsx",
                     ],

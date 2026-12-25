@@ -1,6 +1,7 @@
 import { act, render } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
 
+import { wornStyles } from "../test/wornStyles";
 import { MotionProvider } from "./MotionProvider";
 import { SettlingItem, SettlingRows } from "./SettlingRows";
 
@@ -19,26 +20,7 @@ beforeEach(() => {
 });
 afterEach(() => vi.restoreAllMocks());
 
-// Every style a row has worn, as Motion writes a transform to carry a row
-// from where it stood to its place.
-let worn = new Map<Element, string[]>();
-const watch = new MutationObserver((records) => {
-    for (const { target, oldValue } of records) {
-        if (!(target instanceof Element)) continue;
-        const styles = worn.get(target) ?? [];
-        styles.push(oldValue ?? "", target.getAttribute("style") ?? "");
-        worn.set(target, styles);
-    }
-});
-beforeEach(() => {
-    worn = new Map();
-    watch.observe(document.body, {
-        subtree: true,
-        attributeFilter: ["style"],
-        attributeOldValue: true,
-    });
-});
-afterEach(() => watch.disconnect());
+const worn = wornStyles();
 
 /** Whether a row was drawn a row's height from its place and travelled. */
 const travelled = (list: string, row: string) =>

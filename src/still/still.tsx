@@ -40,7 +40,9 @@ const MOTION_PROPS = new Set([
     "layout",
     "layoutId",
     "layoutScroll",
+    "layoutRoot",
     "layoutDependency",
+    "transformTemplate",
 ]);
 
 function withoutMotion(

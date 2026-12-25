@@ -1,10 +1,12 @@
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
+import { m } from "motion/react";
 import { useId } from "react";
 
 import { type Choice } from "../foundation/choice";
 import { classes } from "../foundation/classes";
 import {
+    CHOSEN_GROUP_PROPS,
     CHOSEN_WIDTH_CLASS,
     chosenLayerClass,
     ChosenMark,
@@ -34,6 +36,7 @@ export function SegmentedControl<Value extends string>({
     const group = useId();
     return (
         <RadioGroup
+            render={<m.div {...CHOSEN_GROUP_PROPS} />}
             aria-label={label}
             value={value ?? null}
             disabled={disabled}

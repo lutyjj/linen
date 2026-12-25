@@ -98,6 +98,7 @@ export { type Crumb, TitleField, TopBar, TopBarLead } from "./layout/TopBar";
 export { LinenProvider } from "./LinenProvider";
 export { type Arrival, arrive } from "./motion/arrive";
 export {
+    CHOSEN_GROUP_PROPS,
     CHOSEN_WIDTH_CLASS,
     chosenLayerClass,
     ChosenMark,

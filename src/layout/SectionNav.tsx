@@ -5,6 +5,7 @@ import { classes } from "../foundation/classes";
 import { COLUMN_CLASS } from "../foundation/column";
 import { useStickyBar } from "../foundation/viewport";
 import {
+    CHOSEN_GROUP_PROPS,
     CHOSEN_WIDTH_CLASS,
     chosenLayerClass,
     ChosenMark,
@@ -55,16 +56,16 @@ export function SectionNav({
             )}
         >
             {/* One row that scrolls on a phone; wider screens wrap. */}
-            {/* It scrolls, so Motion is told to measure the mark inside it
-                rather than as though the scroll had moved it. */}
-            <m.div
+            <div
                 ref={scroller}
-                layoutScroll
                 className={classes(COLUMN_CLASS, "relative overflow-x-auto")}
             >
                 {/* As wide as its sections, so the mark reaches the ones a
                     phone has to scroll to. */}
-                <div className="isolate flex min-h-[var(--height-sections)] w-max min-w-full flex-nowrap items-center gap-1 py-1.5 md:w-auto md:flex-wrap">
+                <m.div
+                    {...CHOSEN_GROUP_PROPS}
+                    className="isolate flex min-h-[var(--height-sections)] w-max min-w-full flex-nowrap items-center gap-1 py-1.5 md:w-auto md:flex-wrap"
+                >
                     {sections.map((section) => (
                         <SectionLink
                             key={section.href}
@@ -72,8 +73,8 @@ export function SectionNav({
                             marks={marks}
                         />
                     ))}
-                </div>
-            </m.div>
+                </m.div>
+            </div>
         </nav>
     );
 }

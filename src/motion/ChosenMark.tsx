@@ -14,7 +14,8 @@ import { spring, useStill } from "./tokens";
  *
  * Every option of the group wears `chosenLayerClass`, or the mark paints over
  * the options it slides across; the group is `isolate`, so those layers stay
- * inside it.
+ * inside it. A group whose options stand still is a Motion element given
+ * `CHOSEN_GROUP_PROPS`.
  */
 export function ChosenMark({
     group,
@@ -43,6 +44,20 @@ export function ChosenMark({
         />
     );
 }
+
+/**
+ * What makes a Motion element the ground its chosen mark is measured on, so
+ * the mark moves between the options alone and a page that scrolls or grows
+ * as the choice is made does not carry it. Motion would also hold that ground
+ * in place with a transform while a row it stands in moves, so it is given
+ * none, and moves with the row. It takes none of its own either: a group that
+ * arrives or moves does so in an element around it.
+ */
+export const CHOSEN_GROUP_PROPS = {
+    layout: true,
+    layoutRoot: true,
+    transformTemplate: () => "none",
+};
 
 /**
  * The layer each option of a group with a chosen mark stands on. The mark is

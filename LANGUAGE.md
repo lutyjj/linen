@@ -151,7 +151,7 @@ At 120 Hz a frame has 8.3ms. An animation the compositor runs is smooth whatever
 
 - An animation never re-renders React on each frame. A component that observes its own size observes only what it lays out.
 - What costs a render happens before the motion starts: a screen change draws the next screen while the old one is still shown, and only then fades it in.
-- Layout projection (Motion's `layout` and `layoutId`) moves small things: a chosen mark, the places of the phone's top bar and the rows of a list. Scroll containers declare `layoutScroll`, so scrolling is not mistaken for a row edit, and a new list scope remounts its rows without travel or arrival marks. A list that draws only the rows in view hands `SettlingRows` the `revision` of the whole list, so rows scrolling past are not measured as rows that moved.
+- Layout projection (Motion's `layout` and `layoutId`) moves small things: a chosen mark, the places of the phone's top bar and the rows of a list. A group whose options stand still under a chosen mark is given `CHOSEN_GROUP_PROPS`, so the mark stays in its group when a choice also scrolls or grows the page. Scroll containers declare `layoutScroll`, so scrolling is not mistaken for a row edit, and a new list scope remounts its rows without travel or arrival marks. A list that draws only the rows in view hands `SettlingRows` the `revision` of the whole list, so rows scrolling past are not measured as rows that moved.
 - Reduced motion also turns off row and shared-element projection, and the theme changes without its cross-fade.
 
 ## One mechanism for each job
