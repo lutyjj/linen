@@ -83,7 +83,9 @@ export function SearchField({
                 waiting.current = setTimeout(() => handOn(text), SETTLE_MS);
             }}
             onKeyDown={(event) => {
-                if (event.key !== "Enter") return;
+                // Enter that ends a word in an input method is not a search.
+                if (event.key !== "Enter" || event.nativeEvent.isComposing)
+                    return;
                 handOn(typed);
                 onSubmit?.(typed);
             }}

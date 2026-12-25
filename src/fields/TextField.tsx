@@ -185,6 +185,8 @@ export function CellText({
             onChange={(event) => setText(event.target.value)}
             onBlur={commit}
             onKeyDown={(event) => {
+                // An input method that is composing a word keeps both keys.
+                if (event.nativeEvent.isComposing) return;
                 if (event.key === "Enter") event.currentTarget.blur();
                 if (event.key === "Escape") setText(value);
             }}

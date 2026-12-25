@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { type ComponentProps, useState } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -36,6 +36,16 @@ describe("text corrected in place", () => {
         await userEvent.type(box, "Harbor{Enter}");
         expect(onCommit).toHaveBeenCalledWith("Harbor");
         expect(box).toHaveValue("Harbor");
+    });
+
+    it("leaves Enter to an input method that is composing a word", async () => {
+        const onCommit = vi.fn(() => Promise.resolve(true));
+        render(<Harness onCommit={onCommit} />);
+        const box = screen.getByRole("textbox", { name: "Name" });
+        await userEvent.type(box, "港");
+        fireEvent.keyDown(box, { key: "Enter", isComposing: true });
+        expect(box).toHaveFocus();
+        expect(onCommit).not.toHaveBeenCalled();
     });
 
     it("puts the held value back when the write is refused", async () => {

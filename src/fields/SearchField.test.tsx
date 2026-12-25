@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -119,5 +119,13 @@ describe("a search box", () => {
         );
         await user.type(box, "atl{Enter}");
         expect(onChange).toHaveBeenCalledWith("atl");
+    });
+
+    it("leaves Enter to an input method that is composing a word", async () => {
+        const { user, onChange, onSubmit, box } = setup();
+        await user.type(box, "あ");
+        fireEvent.keyDown(box, { key: "Enter", isComposing: true });
+        expect(onChange).not.toHaveBeenCalled();
+        expect(onSubmit).not.toHaveBeenCalled();
     });
 });
