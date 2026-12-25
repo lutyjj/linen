@@ -224,6 +224,25 @@
     }
 }
 
+/* A reader who asks for more contrast gets it from the quiet inks and the
+ * hairlines: secondary words read as text, and a control's frame as words. */
+@media (prefers-contrast: more) {
+    :root {
+        --color-text-secondary: var(--color-text);
+        --color-text-muted: light-dark(
+            oklch(38% 0.02 var(--hue)),
+            oklch(82% 0.014 var(--hue))
+        );
+        --color-border: light-dark(
+            oklch(70% 0.014 var(--hue)),
+            oklch(48% 0.016 var(--hue))
+        );
+        --color-border-strong: var(--color-text-muted);
+        --color-overlay-border: var(--color-border);
+        --color-overlay-border-strong: var(--color-border-strong);
+    }
+}
+
 /* The band the status bar covers when the page is drawn beneath it, as in an
  * app saved to a phone's home screen with a translucent status bar; nothing in
  * a browser's own window. The frame starts below it, and what sticks to the
