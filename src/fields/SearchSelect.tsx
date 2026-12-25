@@ -112,7 +112,7 @@ export function SearchSelect({
                                 placeholder={searchLabel}
                                 className={POPUP_SEARCH_CLASS}
                             />
-                            <Combobox.List className="max-h-56 overflow-y-auto">
+                            <Combobox.List className="max-h-56 overflow-y-auto overscroll-contain">
                                 {(choice: Choice) => (
                                     <Combobox.Item
                                         key={choice.value}
