@@ -47,7 +47,7 @@ function TabBar({ label, places, placesKey }: PlaceList) {
             {...CHOSEN_GROUP_PROPS}
             aria-label={label}
             data-tab-bar=""
-            className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-sunken pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] md:hidden"
+            className="nav-places fixed inset-x-0 bottom-0 z-30 border-t border-border bg-sunken pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] md:hidden"
         >
             <m.div
                 {...arrive()}
@@ -121,7 +121,7 @@ function TopNav({
     return (
         <nav
             aria-label={label}
-            className="relative z-20 -mt-(--inset-top) border-b border-border bg-sunken pt-(--inset-top) md:hidden"
+            className="nav-places relative z-20 -mt-(--inset-top) border-b border-border bg-sunken pt-(--inset-top) md:hidden"
         >
             <div className="flex h-(--height-toolbar) items-center gap-3 px-3">
                 <HomeLink home={home} className="shrink-0">

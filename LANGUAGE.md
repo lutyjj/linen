@@ -19,6 +19,8 @@ Every neutral takes the app's `--hue` at a chroma of 0.02 or less, so the page i
 | `overlay`, `overlay-border`, `overlay-border-strong` | What floats over the page and its hairlines, as `surface` and `border` inside it; tints stay a card's   |
 | `text`, `text-secondary`, `text-muted`               | The thing; what it means; text about it (labels, units, times)                                          |
 
+Among the places, which stand on the sunken ground, `accent-weak` is the ink mixed into that ground instead, so the current place stands out there as a choice does on a card.
+
 For a reader who asks for more contrast (`prefers-contrast: more`), `text-secondary` reads as `text`, and `text-muted` and the hairlines darken with it, so a control's frame stands as clear as its words. A high-contrast theme of the system's own paints over every fill. There a mark that is nothing but a fill, such as a switch's thumb, a gauge's bar or a status's dot, keeps its ink (`forced-color-adjust-none`), and what a tint sets apart, such as a chosen option, the current place or a notice, wears a frame (`forced-colors:`).
 
 Depth is tone. Nothing at rest casts a shadow; `shadow-overlay` belongs to what floats over the page: popups, dialogs, toasts and the rail's tips. Dark paper hides a shadow, so in the dark theme a popup or a dialog also stands on a surface a step lighter than a card.

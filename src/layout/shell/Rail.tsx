@@ -291,7 +291,7 @@ export function Rail({
                 <m.div
                     {...arrive()}
                     key={placesKey}
-                    className="flex flex-col gap-1"
+                    className="nav-places flex flex-col gap-1"
                 >
                     {places.map((place) => (
                         <RailLink key={place.href} {...place} />
