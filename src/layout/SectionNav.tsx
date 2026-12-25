@@ -64,9 +64,7 @@ export function SectionNav({
             >
                 {/* As wide as its sections, so the mark reaches the ones a
                     phone has to scroll to. */}
-                <div
-                    className="isolate flex min-h-[var(--height-sections)] w-max min-w-full flex-nowrap items-center gap-1 py-1.5 md:w-auto md:flex-wrap"
-                >
+                <div className="isolate flex min-h-[var(--height-sections)] w-max min-w-full flex-nowrap items-center gap-1 py-1.5 md:w-auto md:flex-wrap">
                     {sections.map((section) => (
                         <SectionLink
                             key={section.href}

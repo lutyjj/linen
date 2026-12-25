@@ -14,7 +14,7 @@ const ALONE_CLASS = "pressable:cursor-pointer inactive:dimmed";
 /** A tick, or a dash while the box is mixed. */
 function Mark({ indeterminate = false }: { indeterminate?: boolean }) {
     return (
-        <BaseCheckbox.Indicator>
+        <BaseCheckbox.Indicator className="checkbox-tick">
             <svg
                 aria-hidden="true"
                 viewBox="0 0 12 12"

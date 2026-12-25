@@ -293,6 +293,18 @@
         text-wrap: pretty;
     }
 
+    /* A touch has no hover, so what is tapped flashes in the ink; Tailwind
+     * leaves it no answer at all. A button answers itself (motion.css). */
+    @supports (color: color-mix(in oklch, red, red)) {
+        html {
+            -webkit-tap-highlight-color: color-mix(
+                in oklch,
+                var(--color-ink) 14%,
+                transparent
+            );
+        }
+    }
+
     ::selection {
         background: color-mix(in oklch, var(--color-ink) 22%, transparent);
     }
