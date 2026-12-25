@@ -1,5 +1,35 @@
 # Changelog
 
+## [0.11.0](https://github.com/lutyjj/linen/compare/v0.10.0...v0.11.0) (2026-12-25)
+
+
+### Features
+
+* fields fit a finger and the browser's own fill ([fa335df](https://github.com/lutyjj/linen/commit/fa335df4de7ff4380c9d8107cd29564ca051999d))
+* large type closes up and titles wrap evenly ([70ea246](https://github.com/lutyjj/linen/commit/70ea24647d2a2b20fee65ced61c3bda8d8687f2d))
+* more contrast for a reader who asks for it ([36316ed](https://github.com/lutyjj/linen/commit/36316edbb456a1525e64a825a02724f26959ee0b))
+* popups and dialogs stand clear of the page ([b0d47ee](https://github.com/lutyjj/linen/commit/b0d47ee491778e3890892c2ad0a310a633f64b20))
+* switches, ticks and taps answer the hand ([f51cad1](https://github.com/lutyjj/linen/commit/f51cad139e52d9a36ccb024f6d0e466e184fe709))
+* the phone's tab bar marks its place ([d4a8e9e](https://github.com/lutyjj/linen/commit/d4a8e9e83c90ccf0170d6d1283d4a0ebd7be3ae6))
+
+
+### Bug Fixes
+
+* a chosen mark stays in its group when the page moves ([140cea6](https://github.com/lutyjj/linen/commit/140cea6ba8c19573c2e2d05eb5c18c532b670b74))
+* a field leaves Enter to an input method that is composing ([a8efe6f](https://github.com/lutyjj/linen/commit/a8efe6ff6165bb2ab9a7f7c0398c1eb199ae83b2))
+* a list no longer cuts the focus ring of its choices ([e874a8f](https://github.com/lutyjj/linen/commit/e874a8f188f31be5850f6d45d81f39f55c0eacd6))
+* a long word breaks where its line ends ([eb72c7a](https://github.com/lutyjj/linen/commit/eb72c7a41a83018986677e0fde7d2f06c8f87aef))
+* a long word widens no banner, toast, gauge, step or separator ([8659238](https://github.com/lutyjj/linen/commit/8659238f161a5f760d2c83921743a4e4ca5b76fb))
+* a picker's list keeps its scroll to itself ([57c0184](https://github.com/lutyjj/linen/commit/57c018451f40b2cf2caab36e8dd2be04fe353b34))
+* a section bar no longer scrolls the page to itself ([8e1a13b](https://github.com/lutyjj/linen/commit/8e1a13b1b6e9b3660a1d9837672ecc389917fda7))
+* a switch and an explained state take a finger's press ([27052a5](https://github.com/lutyjj/linen/commit/27052a551ef4c1a7dcd0c2a44f3c9beffd2ebf75))
+* Enter in a search box hands the words on once ([5318ba1](https://github.com/lutyjj/linen/commit/5318ba19f06258f6981279f239fc0e7a54b74d5f))
+* every state shows in a high-contrast theme ([fe1e369](https://github.com/lutyjj/linen/commit/fe1e36983cfe8dc89a7aa2cde435ff15e1d00f0d))
+* lines, steps and suggestions show in a high-contrast theme ([9977318](https://github.com/lutyjj/linen/commit/997731810524151c2c194f28a67155b2af55d5b6))
+* the current place stands out in the light theme ([099316f](https://github.com/lutyjj/linen/commit/099316f6e9acb873ad8711c1157ad803c75679eb))
+* the focus ring is whole at a window's edge and in a box that scrolls ([97067b4](https://github.com/lutyjj/linen/commit/97067b49618e3ff8d4e65801b6af9f6f6f63c740))
+* the tab bar's mark keeps clear of the window's edge ([5515d0e](https://github.com/lutyjj/linen/commit/5515d0e0e7aebefe0c115b06ea81db2a71b3f4a8))
+
 ## [0.10.0](https://github.com/lutyjj/linen/compare/v0.9.0...v0.10.0) (2026-12-02)
 
 
