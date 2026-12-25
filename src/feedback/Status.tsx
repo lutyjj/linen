@@ -116,7 +116,7 @@ export function ExplainedStatus({
                 openOnHover
                 className={classes(
                     look,
-                    "cursor-help rounded-input underline decoration-dotted underline-offset-2",
+                    "relative cursor-help rounded-input underline decoration-dotted underline-offset-2 after:absolute after:-inset-2",
                 )}
             >
                 {state}

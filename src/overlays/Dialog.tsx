@@ -40,8 +40,10 @@ export function DialogLayout({
             {(described || asks) && (
                 // Scrolls once the dialog meets the window's edges, with a
                 // hairline at each edge something lies past (motion.css). It
-                // keeps the focus ring's room at its sides and foot.
-                <div className="dialog-body -mx-(--focus-room) -mt-px -mb-[calc(var(--focus-room)+1px)] min-h-0 overflow-y-auto border-y border-transparent px-(--focus-room) pb-(--focus-room)">
+                // keeps 8px at its sides and foot, for the focus ring and for
+                // what reaches past its edges for a finger, such as a switch,
+                // which would scroll it otherwise.
+                <div className="dialog-body -mx-2 -mt-px -mb-[calc(--spacing(2)+1px)] min-h-0 overflow-y-auto border-y border-transparent px-2 pb-2">
                     {described && (
                         <Dialog.Description className="text-sm text-text-secondary">
                             {description}
