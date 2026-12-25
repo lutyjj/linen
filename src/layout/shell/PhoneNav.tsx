@@ -91,7 +91,9 @@ function TabLink({
                 chosenLayerClass(current),
             )}
         >
-            <span className="relative flex h-7 w-full max-w-14 items-center justify-center">
+            {/* Where many places share a narrow phone, the mark still keeps
+                clear of the window's edge and of the place beside it. */}
+            <span className="relative flex h-7 w-[calc(100%-8px)] max-w-14 items-center justify-center">
                 {current && <ChosenMark group={group} radius="button" />}
                 <Icon aria-hidden="true" className="relative size-5" />
                 {badge !== undefined && (
