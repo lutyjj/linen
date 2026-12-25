@@ -1,5 +1,5 @@
 import { m } from "motion/react";
-import { type ReactNode, useEffect, useId, useRef } from "react";
+import { type ReactNode, useId } from "react";
 
 import { classes } from "../../foundation/classes";
 import { arrive } from "../../motion/arrive";
@@ -21,6 +21,7 @@ import {
     type Place,
     placeClass,
     type PlaceList,
+    useCurrentInView,
 } from "./places";
 
 /**
@@ -93,26 +94,7 @@ function TopNav({
     wordmark,
 }: PlaceList & { home: Home; wordmark: ReactNode }) {
     const group = useId();
-    const scroller = useRef<HTMLDivElement>(null);
-    const pathname = useNavigation().usePathname();
-    // The current place scrolls into the bar's view, and only the bar
-    // scrolls: the bar scrolls away with the page, and bringing the place
-    // into the window's view would move the page back up to it. Offsets are
-    // where the place is laid out, not where a transform draws it on its way,
-    // and the row's padding, the focus ring's room, comes into view with it.
-    useEffect(() => {
-        const bar = scroller.current;
-        const place = bar?.querySelector<HTMLElement>("[aria-current=page]");
-        if (bar == null || place?.parentElement == null) return;
-        const room = parseFloat(
-            getComputedStyle(place.parentElement).paddingLeft,
-        );
-        const start = place.offsetLeft - room;
-        const end = place.offsetLeft + place.offsetWidth + room;
-        if (start < bar.scrollLeft) bar.scrollLeft = start;
-        else if (end > bar.scrollLeft + bar.clientWidth)
-            bar.scrollLeft = end - bar.clientWidth;
-    }, [pathname]);
+    const scroller = useCurrentInView();
     return (
         <nav
             aria-label={label}

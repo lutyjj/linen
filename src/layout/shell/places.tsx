@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 
 import { classes } from "../../foundation/classes";
 import { useNavigation } from "../../navigation/navigation";
@@ -64,6 +64,33 @@ export function placeClass(current: boolean): string {
             ? "font-medium text-accent"
             : "text-text-secondary pressable:hover:bg-border pressable:hover:text-text",
     );
+}
+
+/**
+ * Keeps the current place in view in the bar the ref is on, where places
+ * outgrow it, and scrolls only the bar: a page scrolled past the bar would
+ * move back up to it. Offsets are where the place is laid out, not where a
+ * transform draws it on its way, so the bar is positioned, and the padding
+ * around the places, such as the focus ring's room, comes into view too.
+ */
+export function useCurrentInView() {
+    const scroller = useRef<HTMLDivElement>(null);
+    const pathname = useNavigation().usePathname();
+    useEffect(() => {
+        const bar = scroller.current;
+        const place = bar?.querySelector<HTMLElement>("[aria-current=page]");
+        if (bar == null || place?.parentElement == null) return;
+        const [outer, inner] = [bar, place.parentElement].map((box) =>
+            parseFloat(getComputedStyle(box).paddingLeft || "0"),
+        );
+        const room = (outer ?? 0) + (inner ?? 0);
+        const start = place.offsetLeft - room;
+        const end = place.offsetLeft + place.offsetWidth + room;
+        if (start < bar.scrollLeft) bar.scrollLeft = start;
+        else if (end > bar.scrollLeft + bar.clientWidth)
+            bar.scrollLeft = end - bar.clientWidth;
+    }, [pathname]);
+    return scroller;
 }
 
 export interface PlaceList {

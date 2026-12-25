@@ -1,5 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 
 import { LinenProvider } from "../LinenProvider";
 import { memoryNavigation } from "../test/memoryNavigation";
@@ -60,6 +60,30 @@ it("marks the section of the page's own address where the app has no router", ()
         ).toHaveAttribute("aria-current", "page");
     } finally {
         window.history.pushState({}, "", "/");
+    }
+});
+
+it("scrolls its own row to the current section and leaves the page", () => {
+    // The section starts 300px along a row that shows 200px.
+    vi.spyOn(HTMLElement.prototype, "offsetLeft", "get").mockReturnValue(300);
+    vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(80);
+    vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(200);
+    const shown = vi.spyOn(Element.prototype, "scrollIntoView");
+    try {
+        render(
+            <LinenProvider
+                navigation={memoryNavigation("/settings/people").navigation}
+            >
+                <SectionNav label="Settings" sections={SECTIONS} />
+            </LinenProvider>,
+        );
+        const row = screen.getByRole("navigation", {
+            name: "Settings",
+        }).firstElementChild;
+        expect(row?.scrollLeft).toBe(180);
+        expect(shown).not.toHaveBeenCalled();
+    } finally {
+        vi.restoreAllMocks();
     }
 });
 

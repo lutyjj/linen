@@ -1,5 +1,5 @@
 import { m } from "motion/react";
-import { useEffect, useId, useRef } from "react";
+import { useId } from "react";
 
 import { classes } from "../foundation/classes";
 import { COLUMN_CLASS } from "../foundation/column";
@@ -10,7 +10,7 @@ import {
     ChosenMark,
 } from "../motion/ChosenMark";
 import { useCurrent, useNavigation } from "../navigation/navigation";
-import { placeClass } from "./shell/places";
+import { placeClass, useCurrentInView } from "./shell/places";
 
 export interface Section {
     /** A path from the root, such as `/settings/people`. */
@@ -42,15 +42,9 @@ export function SectionNav({
     className?: string;
 }) {
     const marks = useId();
-    const group = useRef<HTMLDivElement>(null);
+    const scroller = useCurrentInView();
     // Its height, for what scrolls beneath it.
     const bar = useStickyBar<HTMLElement>("--height-sectionnav");
-    const pathname = useNavigation().usePathname();
-    useEffect(() => {
-        group.current
-            ?.querySelector("[aria-current=page]")
-            ?.scrollIntoView({ block: "nearest", inline: "nearest" });
-    }, [group, pathname]);
     return (
         <nav
             ref={bar}
@@ -64,14 +58,14 @@ export function SectionNav({
             {/* It scrolls, so Motion is told to measure the mark inside it
                 rather than as though the scroll had moved it. */}
             <m.div
+                ref={scroller}
                 layoutScroll
-                className={classes(COLUMN_CLASS, "overflow-x-auto")}
+                className={classes(COLUMN_CLASS, "relative overflow-x-auto")}
             >
                 {/* As wide as its sections, so the mark reaches the ones a
                     phone has to scroll to. */}
                 <div
-                    ref={group}
-                    className="relative isolate flex min-h-[var(--height-sections)] w-max min-w-full flex-nowrap items-center gap-1 py-1.5 md:w-auto md:flex-wrap"
+                    className="isolate flex min-h-[var(--height-sections)] w-max min-w-full flex-nowrap items-center gap-1 py-1.5 md:w-auto md:flex-wrap"
                 >
                     {sections.map((section) => (
                         <SectionLink
