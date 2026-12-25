@@ -264,8 +264,9 @@
  * the rail and the popups over them to it too, so a focus or a highlight
  * there would scroll the page. A margin holds in every box between a target
  * and the page, so what a box that scrolls inside a screen holds
- * (`data-scroll-box`) keeps none and comes to rest at the box's own edge;
- * viewport.ts keeps a focus inside it clear of the bars. */
+ * (`data-scroll-box`) keeps none and comes to rest at the box's own edge with
+ * the focus ring's room to spare; viewport.ts keeps a focus inside it clear
+ * of the bars. */
 @layer base {
     :where([data-sticky] ~ *, [data-sticky] ~ * *):not(
         [data-sticky],
@@ -276,6 +277,10 @@
             var(--inset-top) + var(--height-conditions, 0px) +
                 var(--height-topbar, 0px) + var(--height-sectionnav, 0px)
         );
+    }
+
+    [data-scroll-box] {
+        scroll-padding-block: var(--focus-room);
     }
 }
 

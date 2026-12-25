@@ -405,7 +405,7 @@ export function LayoutSection() {
 
             <Specimen
                 title="A box that scrolls"
-                rule="A table or a list with a bound scrolls in a box of its own, which says so with data-scroll-box. What it scrolls comes to rest at the box's edge, below a sticky heading whose height the box keeps as its scroll padding, and a row the focus reaches comes to rest clear of the screen's bars. Scroll until the box's top is under the bars, then tab through its rows."
+                rule="A table or a list with a bound scrolls in a box of its own, which says so with data-scroll-box. What it scrolls comes to rest at the box's edge, below a sticky heading whose height the box keeps as its scroll padding with the focus ring's room, and a row the focus reaches comes to rest clear of the screen's bars. Scroll until the box's top is under the bars, then tab through its rows."
                 framed={false}
             >
                 <Card>
@@ -416,7 +416,7 @@ export function LayoutSection() {
                     />
                     <div
                         data-scroll-box
-                        className="max-h-80 overflow-y-auto scroll-pt-9 border-t border-border"
+                        className="max-h-80 overflow-y-auto scroll-pt-10 border-t border-border"
                     >
                         <table className="w-full border-separate border-spacing-0 text-sm">
                             <thead className="text-left text-xs text-text-muted">

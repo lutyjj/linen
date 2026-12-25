@@ -84,7 +84,9 @@ function TabLink({
             href={href}
             aria-current={current ? "page" : undefined}
             className={classes(
-                "relative flex flex-1 flex-col items-center justify-center gap-1 text-3xs",
+                // The window ends where the first and the last place do, so
+                // the focus ring stands inside each.
+                "relative flex flex-1 flex-col items-center justify-center gap-1 text-3xs -outline-offset-2",
                 current ? "font-medium text-accent" : "text-text-secondary",
                 chosenLayerClass(current),
             )}
