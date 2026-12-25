@@ -25,7 +25,7 @@ export const OPEN_TRIGGER_CLASS =
 
 /** One choice in a popup's list, highlighted and disabled the same way in every picker. */
 export const OPTION_CLASS =
-    "rounded-input px-2 py-1.5 -outline-offset-2 pressable:cursor-pointer data-[highlighted]:bg-accent-weak data-[highlighted]:text-accent inactive:dimmed";
+    "rounded-input px-2 py-1.5 -outline-offset-2 pressable:cursor-pointer data-[highlighted]:bg-accent-weak data-[highlighted]:text-accent forced-colors:data-[highlighted]:outline-2 inactive:dimmed";
 
 /**
  * Renders a Base UI part that leaves with an exit, a popup, a dialog or a

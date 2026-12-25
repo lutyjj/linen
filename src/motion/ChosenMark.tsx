@@ -38,7 +38,7 @@ export function ChosenMark({
             layoutId={still ? undefined : `${group}-chosen`}
             transition={spring("state")}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-accent-weak"
+            className="pointer-events-none absolute inset-0 bg-accent-weak forced-colors:border-2"
             style={{ borderRadius }}
         />
     );

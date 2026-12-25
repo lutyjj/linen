@@ -249,7 +249,7 @@ export function Gauge({
                 marks. No mark takes a pointer. */}
             <span
                 className={classes(
-                    "relative block",
+                    "forced-color-adjust-none relative block",
                     small
                         ? "h-1 overflow-hidden rounded-full"
                         : "h-3 overflow-x-clip",

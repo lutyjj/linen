@@ -73,7 +73,7 @@ function TabLink({ href, label, icon: Icon, exact = false, badge }: Place) {
             {badge !== undefined && (
                 <span
                     aria-hidden="true"
-                    className="absolute top-1.5 right-[calc(50%-16px)] size-2 rounded-full bg-warn"
+                    className="forced-color-adjust-none absolute top-1.5 right-[calc(50%-16px)] size-2 rounded-full bg-warn"
                 />
             )}
         </Link>
@@ -220,7 +220,7 @@ function TopNavLink({
                 <span
                     aria-hidden="true"
                     className={classes(
-                        "absolute top-1 right-1 size-2 rounded-full",
+                        "forced-color-adjust-none absolute top-1 right-1 size-2 rounded-full",
                         current ? "bg-accent" : "bg-warn",
                     )}
                 />

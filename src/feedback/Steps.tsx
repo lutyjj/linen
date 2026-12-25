@@ -88,7 +88,7 @@ export function Steps({
                             {index < steps.length - 1 && (
                                 <span
                                     aria-hidden="true"
-                                    className="h-px w-4 shrink-0 bg-border-strong @sm:w-6"
+                                    className="forced-color-adjust-none h-px w-4 shrink-0 bg-border-strong @sm:w-6"
                                 />
                             )}
                         </li>

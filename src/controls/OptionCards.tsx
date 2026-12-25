@@ -76,7 +76,7 @@ export function OptionCards<Value extends string>({
                     disabled={option.disabled}
                     className={classes(
                         "rounded-button border px-3 py-2 text-left pressable:cursor-pointer inactive:dimmed",
-                        "data-[checked]:border-accent data-[checked]:bg-accent-weak",
+                        "data-[checked]:border-accent data-[checked]:bg-accent-weak forced-colors:data-[checked]:border-2",
                         // A suggestion wears the ink's tint until the question
                         // is answered.
                         option.value === suggestion

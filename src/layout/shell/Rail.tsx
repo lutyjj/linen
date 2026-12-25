@@ -54,7 +54,7 @@ export function railItemClass(active: boolean): string {
     return classes(
         placeClass(active),
         "group/item relative w-full shrink-0 text-left pressable:cursor-pointer inactive:dimmed",
-        active && "bg-accent-weak",
+        active && "bg-accent-weak forced-colors:border-2",
     );
 }
 
@@ -66,7 +66,7 @@ export function railItemClass(active: boolean): string {
  */
 const LABEL_CLASS = "rail-label min-w-0 flex-1 truncate";
 const TIP_CLASS =
-    "rail-tip pointer-events-none absolute inset-y-0 left-full my-auto ml-2 h-fit rounded-input bg-text px-2 py-1 text-xs font-medium whitespace-nowrap text-bg shadow-overlay group-data-popup-open/item:invisible";
+    "rail-tip pointer-events-none absolute inset-y-0 left-full my-auto ml-2 h-fit rounded-input bg-text px-2 py-1 text-xs font-medium whitespace-nowrap text-bg shadow-overlay forced-colors:border group-data-popup-open/item:invisible";
 
 function RailLabel({
     compact,
@@ -112,6 +112,7 @@ function RailBadge({ active, count }: { active: boolean; count: string }) {
         <span
             aria-hidden="true"
             className={classes(
+                "forced-color-adjust-none",
                 compact
                     ? "absolute top-1 right-1 size-2 rounded-full"
                     : "min-w-4 rounded-input px-1 text-center text-2xs text-bg",

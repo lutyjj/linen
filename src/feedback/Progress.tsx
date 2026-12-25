@@ -70,7 +70,7 @@ export function Progress({
                 aria-labelledby={name}
                 aria-valuemin={known ? 0 : undefined}
                 aria-valuemax={known ? 1 : undefined}
-                className="relative h-1.5 overflow-hidden rounded-full bg-sunken"
+                className="forced-color-adjust-none relative h-1.5 overflow-hidden rounded-full bg-sunken"
             >
                 <span
                     className={classes(

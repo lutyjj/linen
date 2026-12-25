@@ -67,7 +67,7 @@ function statusParts({
                 <span
                     aria-hidden="true"
                     className={classes(
-                        "size-2 shrink-0 rounded-full",
+                        "forced-color-adjust-none size-2 shrink-0 rounded-full",
                         DOT_INK[tone],
                         DOT[tone],
                         active && "live-mark",

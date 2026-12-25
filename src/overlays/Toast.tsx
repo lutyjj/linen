@@ -228,7 +228,7 @@ function ToastSurface({
         <BaseToast.Root
             toast={toast}
             data-toast=""
-            className="toast relative flex items-start gap-2 overflow-hidden rounded-card bg-text px-4 py-2 text-sm text-bg shadow-overlay"
+            className="toast relative flex items-start gap-2 overflow-hidden rounded-card bg-text px-4 py-2 text-sm text-bg shadow-overlay forced-colors:border"
         >
             {isContent(message.lead) && (
                 <span className="flex h-5 items-center">{message.lead}</span>
@@ -252,7 +252,7 @@ function ToastSurface({
             {message.progress !== undefined && (
                 <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-0.5 bg-bg/15"
+                    className="forced-color-adjust-none absolute inset-x-0 bottom-0 h-0.5 bg-bg/15"
                 >
                     <span
                         className="toast-progress block h-full bg-bg"

@@ -33,7 +33,7 @@ export function Notice({
         <div
             role={tone === "danger" ? "alert" : "status"}
             className={classes(
-                "rounded-button px-3 py-2.5 text-sm",
+                "rounded-button px-3 py-2.5 text-sm forced-colors:border",
                 TONE_TINT[tone],
                 className,
             )}
