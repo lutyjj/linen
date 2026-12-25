@@ -82,7 +82,7 @@ export function Checkbox({
         <label
             id={words}
             className={classes(
-                "inline-flex w-full items-center gap-2 text-left text-sm not-has-data-[disabled]:cursor-pointer has-data-[disabled]:dimmed",
+                "inline-flex w-full items-center gap-2 text-left text-sm wrap-anywhere not-has-data-[disabled]:cursor-pointer has-data-[disabled]:dimmed",
                 secondary &&
                     "text-text-secondary not-has-data-[disabled]:hover:text-text",
                 className,

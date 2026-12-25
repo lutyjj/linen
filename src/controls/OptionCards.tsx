@@ -87,7 +87,7 @@ export function OptionCards<Value extends string>({
                     <span
                         id={`${id}-${index}`}
                         className={classes(
-                            "flex items-center gap-2 text-sm font-medium",
+                            "flex items-center gap-2 text-sm font-medium wrap-anywhere",
                             option.value === value ? "text-accent" : "",
                         )}
                     >

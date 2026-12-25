@@ -51,7 +51,7 @@ export function Fact({
                 className,
             )}
         >
-            <dt className="text-text-secondary">{name}</dt>
+            <dt className="min-w-0 text-text-secondary">{name}</dt>
             <dd className="flex min-h-(--height-control-inline) min-w-0 items-center gap-x-2">
                 <span
                     className={classes(

@@ -42,7 +42,7 @@ export function Notice({
                 <div className="flex min-w-0 flex-[1_1_16rem] gap-2">
                     <ToneIcon tone={tone} className="mt-0.5" />
                     <div className="min-w-0">
-                        <div className="font-medium break-words">{title}</div>
+                        <div className="font-medium">{title}</div>
                         {isContent(description) && (
                             <div className="text-text-secondary">
                                 {description}

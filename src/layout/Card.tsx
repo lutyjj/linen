@@ -100,7 +100,7 @@ export function CardHead({
                         band, so it never makes the row taller; one that
                         wraps stands 8px under the title's words. */}
                     <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
-                        <h2 className="py-[calc((var(--height-control)-var(--text-md--line-height))/2)] text-md font-semibold">
+                        <h2 className="min-w-0 py-[calc((var(--height-control)-var(--text-md--line-height))/2)] text-md font-semibold">
                             {title}
                         </h2>
                         {aside}

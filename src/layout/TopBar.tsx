@@ -249,7 +249,7 @@ export function TopBar({
                         <h1
                             className={classes(
                                 SCREEN_TITLE_CLASS,
-                                "min-w-0 py-[calc((var(--height-control)-1lh)/2)] break-words",
+                                "min-w-0 py-[calc((var(--height-control)-1lh)/2)]",
                             )}
                         >
                             {title}

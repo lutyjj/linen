@@ -48,7 +48,7 @@ function Well({ label, children }: { label: string; children: string }) {
     return (
         <code
             aria-label={label}
-            className="min-h-(--height-control) min-w-0 flex-1 rounded-input bg-sunken px-2.5 py-1.5 font-mono text-xs/5 break-words select-all"
+            className="min-h-(--height-control) min-w-0 flex-1 rounded-input bg-sunken px-2.5 py-1.5 font-mono text-xs/5 select-all"
         >
             {children}
         </code>
@@ -162,14 +162,12 @@ export function ShownOnce({
             )}
         >
             <div>
-                <p className="font-medium break-words">{title}</p>
+                <p className="font-medium">{title}</p>
                 <p className="max-w-prose text-text-secondary">
                     {description} {isContent(lost) ? lost : words.shownOnce}
                 </p>
             </div>
-            {copies !== undefined && (
-                <p className="break-words select-all">{copies}</p>
-            )}
+            {copies !== undefined && <p className="select-all">{copies}</p>}
             <div className={WELL_ROW_CLASS}>
                 <Well label={label}>{secret}</Well>
                 <Button onClick={copy}>

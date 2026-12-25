@@ -334,7 +334,7 @@ function TokenRow({
         <SettingRow
             title={
                 <span className="flex flex-wrap items-center gap-2">
-                    {token.name}
+                    <span className="min-w-0">{token.name}</span>
                     <ExplainedStatus
                         description={
                             token.readOnly

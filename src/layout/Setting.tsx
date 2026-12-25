@@ -152,9 +152,7 @@ function SettingLayout({
                 className={classes("items-center gap-x-4 gap-y-2", frame)}
             >
                 <div className={classes("min-w-0", words, dimmed && "dimmed")}>
-                    <div className="text-sm font-medium break-words">
-                        {title}
-                    </div>
+                    <div className="text-sm font-medium">{title}</div>
                     {isContent(description) && (
                         <Field.Description
                             render={<div />}

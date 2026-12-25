@@ -94,9 +94,7 @@ export function Conditions({
                             <div className="flex min-w-0 flex-[1_1_16rem] items-center gap-2">
                                 <ToneIcon tone={tone} active={active} />
                                 <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
-                                    <span className="font-medium break-words">
-                                        {title}
-                                    </span>
+                                    <span className="font-medium">{title}</span>
                                     {isContent(description) && (
                                         <span className="text-text-secondary">
                                             {description}

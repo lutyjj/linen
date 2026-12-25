@@ -249,6 +249,9 @@
         font-size: var(--text-base);
         line-height: var(--text-base--line-height);
         -webkit-font-smoothing: antialiased;
+        /* A word wider than its line, such as an address or a long name,
+         * breaks there rather than widen the page. */
+        overflow-wrap: break-word;
     }
 
     ::selection {
