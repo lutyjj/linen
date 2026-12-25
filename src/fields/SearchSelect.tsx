@@ -14,9 +14,10 @@ import { PICKER_CLASS, PickerMark } from "./Select";
 
 /**
  * The search box at the top of a picker's list, ringed while it has the
- * focus, as every field is.
+ * focus, as every field is. It stands 4px inside the popup, so its ring is
+ * drawn on its frame, where one outside it would touch the popup's edge.
  */
-const POPUP_SEARCH_CLASS = `${CONTROL_CLASS} mb-1 w-full`;
+const POPUP_SEARCH_CLASS = `${CONTROL_CLASS} mb-1 w-full -outline-offset-1`;
 
 /**
  * One value out of a list nobody can scan, such as the world's time zones,
