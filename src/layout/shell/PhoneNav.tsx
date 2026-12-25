@@ -3,7 +3,11 @@ import { type ReactNode, useId } from "react";
 
 import { classes } from "../../foundation/classes";
 import { arrive } from "../../motion/arrive";
-import { chosenLayerClass, ChosenMark } from "../../motion/ChosenMark";
+import {
+    CHOSEN_GROUP_PROPS,
+    chosenLayerClass,
+    ChosenMark,
+} from "../../motion/ChosenMark";
 import {
     type MotionToken,
     seconds,
@@ -37,8 +41,10 @@ export type PhoneNav = "bottom" | "top";
  * page (`data-tab-bar`, read by linen.css).
  */
 function TabBar({ label, places, placesKey }: PlaceList) {
+    const group = useId();
     return (
-        <nav
+        <m.nav
+            {...CHOSEN_GROUP_PROPS}
             aria-label={label}
             data-tab-bar=""
             className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-sunken pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] md:hidden"
@@ -46,18 +52,31 @@ function TabBar({ label, places, placesKey }: PlaceList) {
             <m.div
                 {...arrive()}
                 key={placesKey}
-                className="flex h-(--height-tabbar) items-stretch"
+                className="isolate flex h-(--height-tabbar) items-stretch"
             >
                 {places.map((place) => (
-                    <TabLink key={place.href} {...place} />
+                    <TabLink key={place.href} group={group} {...place} />
                 ))}
             </m.div>
-        </nav>
+        </m.nav>
     );
 }
 
-/** A place in the tab bar: its icon over its words. */
-function TabLink({ href, label, icon: Icon, exact = false, badge }: Place) {
+/**
+ * A place in the tab bar: its icon over its words. The chosen mark stands
+ * behind the current one's icon and slides to the next place chosen.
+ */
+function TabLink({
+    href,
+    label,
+    icon: Icon,
+    exact = false,
+    badge,
+    group,
+}: Place & {
+    /** The bar's own id, which its chosen mark travels within. */
+    group: string;
+}) {
     const { Link } = useNavigation();
     const current = useCurrent(href, exact);
     return (
@@ -65,18 +84,22 @@ function TabLink({ href, label, icon: Icon, exact = false, badge }: Place) {
             href={href}
             aria-current={current ? "page" : undefined}
             className={classes(
-                "relative flex flex-1 flex-col items-center justify-center gap-2 text-3xs",
+                "relative flex flex-1 flex-col items-center justify-center gap-1 text-3xs",
                 current ? "font-medium text-accent" : "text-text-secondary",
+                chosenLayerClass(current),
             )}
         >
-            <Icon aria-hidden="true" className="size-5" />
+            <span className="relative flex h-7 w-full max-w-14 items-center justify-center">
+                {current && <ChosenMark group={group} radius="button" />}
+                <Icon aria-hidden="true" className="relative size-5" />
+                {badge !== undefined && (
+                    <span
+                        aria-hidden="true"
+                        className="forced-color-adjust-none absolute top-0.5 right-[calc(50%-16px)] size-2 rounded-full bg-warn"
+                    />
+                )}
+            </span>
             {label}
-            {badge !== undefined && (
-                <span
-                    aria-hidden="true"
-                    className="forced-color-adjust-none absolute top-1.5 right-[calc(50%-16px)] size-2 rounded-full bg-warn"
-                />
-            )}
         </Link>
     );
 }
