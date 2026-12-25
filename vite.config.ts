@@ -57,6 +57,9 @@ export default defineConfig(({ mode }) => ({
     test: {
         root: ".",
         environment: "jsdom",
+        // Each worker sets its environment up once and still runs every file in
+        // a context of its own.
+        pool: "vmThreads",
         globals: true,
         setupFiles: ["src/test/setup.ts"],
         include: ["src/**/*.test.{ts,tsx}"],
