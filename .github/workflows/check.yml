@@ -1,13 +1,20 @@
 name: Check
 
-# Every push to main and every pull request builds the package from the
-# locked dependencies, which runs every check, as a release does.
+# Every push to main and every pull request runs the flake's checks: the
+# package's build, formatting, lint, types, the tests, the specimen's builds and
+# an app on the built package.
 on:
     push:
         branches: [main]
     pull_request:
 
 permissions: {}
+
+# A pull request's newer push replaces its older check. Every push to main is
+# checked on its own, since Release Please may tag any of them.
+concurrency:
+    group: check-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+    cancel-in-progress: true
 
 jobs:
     check:

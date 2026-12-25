@@ -1,9 +1,9 @@
 name: Release
 
-# Builds the package at a release tag from the locked dependencies, which
-# runs every check, attaches the tarball to the draft release Release Please
-# opened there, and publishes it. A rerun at the same tag uploads the same
-# tarball again and leaves a published release as it is.
+# Runs every check at a release tag, builds the package from the locked
+# dependencies, attaches the tarball to the draft release Release Please opened
+# there, and publishes it. A rerun at the same tag uploads the same tarball
+# again and leaves a published release as it is.
 on:
     workflow_call:
         inputs:
@@ -48,6 +48,8 @@ jobs:
                   use-gha-cache: true
                   use-flakehub: false
                   diagnostic-endpoint: ""
+            - name: Check
+              run: nix flake check
             - name: Build the package
               run: nix build
             - name: Publish the release

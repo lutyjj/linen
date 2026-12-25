@@ -5,7 +5,6 @@
     "type": "module",
     "description": "A calm design language for React apps: tokens, motion, and the components that wear them.",
     "license": "MIT",
-    "packageManager": "pnpm@12.9.0",
     "exports": {
         ".": "./src/index.ts",
         "./react-router": "./src/navigation/react-router.tsx",
@@ -34,9 +33,10 @@
         "specimen:preact": "vite --mode preact",
         "build": "tsdown",
         "typecheck": "tsc --noEmit",
+        "lint": "eslint .",
         "test": "vitest run",
-        "check": "pnpm run build && prettier --check . && eslint . && tsc --noEmit && tsc -p consumer && tsc -p consumer/tsconfig.strict.json && vitest run && vite build && vite build --mode still && vite build --mode preact && vite build --config consumer/vite.config.ts --mode minimal && vite build --config consumer/vite.config.ts --mode app",
-        "format": "prettier --write ."
+        "specimen:build": "vite build && vite build --mode still && vite build --mode preact",
+        "consumer": "tsc -p consumer && tsc -p consumer/tsconfig.strict.json && vite build --config consumer/vite.config.ts --mode minimal && vite build --config consumer/vite.config.ts --mode app"
     },
     "dependencies": {
         "tailwind-merge": "^3.7.0"
@@ -67,7 +67,7 @@
         "@testing-library/jest-dom": "^7.0.1",
         "@testing-library/react": "^16.3.3",
         "@testing-library/user-event": "^14.6.8",
-        "@types/node": "^24.19.2",
+        "@types/node": "^26.6.12",
         "@types/react": "^19.3.0",
         "@types/react-dom": "^19.3.0",
         "@vitejs/plugin-react": "^6.1.2",
@@ -80,7 +80,6 @@
         "lucide-react": "^1.68.0",
         "motion": "^14.10.0",
         "preact": "^11.2.0",
-        "prettier": "^3.9.10",
         "publint": "^0.3.25",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
