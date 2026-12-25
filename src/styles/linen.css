@@ -86,7 +86,22 @@
     );
     --color-text-muted: light-dark(
         oklch(52.5% 0.02 var(--hue)),
-        oklch(61% 0.014 var(--hue))
+        oklch(63% 0.014 var(--hue))
+    );
+
+    /* What floats over the page. Dark paper takes no shadow an eye can see,
+     * so there it stands a step nearer the light. */
+    --color-overlay: light-dark(
+        var(--color-surface),
+        oklch(24.5% 0.011 var(--hue))
+    );
+    --color-overlay-border: light-dark(
+        var(--color-border),
+        oklch(32% 0.014 var(--hue))
+    );
+    --color-overlay-border-strong: light-dark(
+        var(--color-border-strong),
+        oklch(38% 0.018 var(--hue))
     );
 
     /* The ink where it marks an affordance, and its tint as a mix. The dark
@@ -157,9 +172,15 @@
      * values under it start on one edge. It widens with the screen below. */
     --spacing-gutter: 12px;
 
-    /* The only shadow in the system belongs to what floats. */
-    --shadow-overlay: 0 8px 24px -8px
-        light-dark(oklch(22% 0.016 var(--hue) / 0.18), oklch(0% 0 0 / 0.5));
+    /* The only shadow in the system belongs to what floats: a contact at the
+     * edge, a body under it and a wide cast, in the ink's own hue. */
+    --shadow-overlay:
+        0 1px 2px
+            light-dark(oklch(22% 0.03 var(--hue) / 0.06), oklch(0% 0 0 / 0.3)),
+        0 6px 12px -4px
+            light-dark(oklch(22% 0.03 var(--hue) / 0.08), oklch(0% 0 0 / 0.35)),
+        0 20px 40px -12px
+            light-dark(oklch(22% 0.03 var(--hue) / 0.18), oklch(0% 0 0 / 0.6));
 
     /* Outer control heights include borders and padding. Composite controls
      * own their height; their children fill the available space. */
@@ -269,6 +290,15 @@
         scrollbar-color: var(--color-border-strong) transparent;
         scrollbar-width: thin;
     }
+}
+
+/* What floats, and all it holds, stands on the overlay's own surface and
+ * hairlines. */
+.popup,
+.dialog {
+    --color-surface: var(--color-overlay);
+    --color-border: var(--color-overlay-border);
+    --color-border-strong: var(--color-overlay-border-strong);
 }
 
 /* The ring the focus wears, in the ink, since it marks an affordance rather

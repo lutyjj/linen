@@ -20,6 +20,7 @@ const PAPER: readonly Swatch[] = [
     { token: "--color-sunken", name: "Sunken" },
     { token: "--color-border", name: "Hairline" },
     { token: "--color-border-strong", name: "Strong hairline" },
+    { token: "--color-overlay", name: "Overlay", says: "A popup, a dialog" },
     { token: "--color-scrim", name: "Scrim", says: "Behind a dialog" },
 ];
 
@@ -146,8 +147,9 @@ export function FoundationsSection() {
                     </div>
                     <div className="flex flex-col gap-2">
                         <span className="text-xs text-text-muted">Floats</span>
-                        <div className="rounded-dialog bg-surface p-3 text-sm shadow-overlay">
-                            An overlay: the one shadow.
+                        <div className="rounded-dialog border border-overlay-border bg-overlay p-3 text-sm shadow-overlay">
+                            An overlay: the one shadow, and in the dark a
+                            lighter surface.
                         </div>
                     </div>
                 </div>

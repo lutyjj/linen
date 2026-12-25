@@ -6,21 +6,22 @@ An interface in linen is paper, hairlines and one ink. The content is the loudes
 
 Every neutral takes the app's `--hue` at a chroma of 0.02 or less, so the page is one temperature. Tints are mixes of an ink into the surface, never colours picked by eye. Each colour is one `light-dark()` pair; the page follows the system scheme, and `data-theme` on the root pins either.
 
-| Token                                       | Marks                                                                                                   |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `ink`, `accent`                             | What a hand can act on or has set: the primary action, links, focus, the current place, a chosen option |
-| `accent-weak`                               | The ink mixed into the surface: a choice under the pointer or keys, the current place's fill, a notice  |
-| `warn`                                      | A state that wants attention, and nothing else                                                          |
-| `danger`                                    | Removal and failure                                                                                     |
-| `positive`                                  | Something gained or arrived                                                                             |
-| `positive-weak`, `warn-weak`, `danger-weak` | Each state's ink mixed into the surface, as `accent-weak` is: the ground of a message in that state     |
-| `bg`, `surface`, `sunken`                   | The page, a card on it, a band below the page (the rail, a well, a form opened inside a card)           |
-| `border`, `border-strong`                   | Hairlines between surfaces; the frame of a control                                                      |
-| `text`, `text-secondary`, `text-muted`      | The thing; what it means; text about it (labels, units, times)                                          |
+| Token                                                | Marks                                                                                                   |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `ink`, `accent`                                      | What a hand can act on or has set: the primary action, links, focus, the current place, a chosen option |
+| `accent-weak`                                        | The ink mixed into the surface: a choice under the pointer or keys, the current place's fill, a notice  |
+| `warn`                                               | A state that wants attention, and nothing else                                                          |
+| `danger`                                             | Removal and failure                                                                                     |
+| `positive`                                           | Something gained or arrived                                                                             |
+| `positive-weak`, `warn-weak`, `danger-weak`          | Each state's ink mixed into the surface, as `accent-weak` is: the ground of a message in that state     |
+| `bg`, `surface`, `sunken`                            | The page, a card on it, a band below the page (the rail, a well, a form opened inside a card)           |
+| `border`, `border-strong`                            | Hairlines between surfaces; the frame of a control                                                      |
+| `overlay`, `overlay-border`, `overlay-border-strong` | What floats over the page and its hairlines, as `surface` and `border` inside it; tints stay a card's   |
+| `text`, `text-secondary`, `text-muted`               | The thing; what it means; text about it (labels, units, times)                                          |
 
 A high-contrast theme of the system's own paints over every fill. There a mark that is nothing but a fill, such as a switch's thumb, a gauge's bar or a status's dot, keeps its ink (`forced-color-adjust-none`), and what a tint sets apart, such as a chosen option, the current place or a notice, wears a frame (`forced-colors:`).
 
-Depth is tone. Nothing at rest casts a shadow; `shadow-overlay` belongs to what floats over the page: popups, dialogs, toasts and the rail's tips.
+Depth is tone. Nothing at rest casts a shadow; `shadow-overlay` belongs to what floats over the page: popups, dialogs, toasts and the rail's tips. Dark paper hides a shadow, so in the dark theme a popup or a dialog also stands on a surface a step lighter than a card.
 
 ## Type
 
