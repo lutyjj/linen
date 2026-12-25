@@ -58,7 +58,8 @@ export function Steps({
                                 className={classes(
                                     "flex size-5 shrink-0 items-center justify-center rounded-full border text-2xs font-medium tabular-nums",
                                     done && "border-accent bg-accent text-bg",
-                                    now && "border-accent text-accent",
+                                    now &&
+                                        "border-accent text-accent forced-colors:border-2",
                                     !done &&
                                         !now &&
                                         "border-border-strong text-text-muted",
@@ -88,7 +89,7 @@ export function Steps({
                             {index < steps.length - 1 && (
                                 <span
                                     aria-hidden="true"
-                                    className="forced-color-adjust-none h-px w-4 shrink-0 bg-border-strong @sm:w-6"
+                                    className="w-4 shrink-0 border-t border-border-strong @sm:w-6"
                                 />
                             )}
                         </li>

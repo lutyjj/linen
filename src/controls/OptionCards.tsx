@@ -80,7 +80,7 @@ export function OptionCards<Value extends string>({
                         // A suggestion wears the ink's tint until the question
                         // is answered.
                         option.value === suggestion
-                            ? "data-[unchecked]:border-accent/40 data-[unchecked]:bg-accent-weak/60 pressable:data-[unchecked]:hover:border-accent"
+                            ? "data-[unchecked]:border-accent/40 data-[unchecked]:bg-accent-weak/60 pressable:data-[unchecked]:hover:border-accent forced-colors:data-[unchecked]:border-dashed"
                             : "data-[unchecked]:border-border-strong data-[unchecked]:bg-surface pressable:data-[unchecked]:hover:border-accent pressable:data-[unchecked]:hover:bg-accent-weak",
                     )}
                 >

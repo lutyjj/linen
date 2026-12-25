@@ -255,7 +255,7 @@ function ToastSurface({
                     className="forced-color-adjust-none absolute inset-x-0 bottom-0 h-0.5 bg-bg/15"
                 >
                     <span
-                        className="toast-progress block h-full bg-bg"
+                        className="toast-progress block h-full bg-bg forced-colors:bg-[CanvasText]"
                         style={{ scale: `${message.progress} 1` }}
                     />
                 </span>

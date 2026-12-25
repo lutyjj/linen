@@ -34,12 +34,12 @@ export function Separator({
             >
                 <BaseSeparator
                     aria-hidden="true"
-                    className="h-px flex-1 bg-border"
+                    className="flex-1 border-t border-border"
                 />
                 <span>{children}</span>
                 <BaseSeparator
                     aria-hidden="true"
-                    className="h-px flex-1 bg-border"
+                    className="flex-1 border-t border-border"
                 />
             </div>
         );
@@ -49,10 +49,10 @@ export function Separator({
             {...props}
             orientation={orientation}
             className={classes(
-                "shrink-0 bg-border",
+                "shrink-0 border-border",
                 orientation === "vertical"
-                    ? "w-px self-stretch"
-                    : "h-px w-full",
+                    ? "self-stretch border-l"
+                    : "w-full border-t",
                 className,
             )}
         />
